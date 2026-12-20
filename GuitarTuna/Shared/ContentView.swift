@@ -9,6 +9,7 @@ struct ContentView: View {
     @State private var metronome = MetronomeModel()
     /// The app reopens on the tab you used last.
     @AppStorage("selectedTab") private var selectedTab: AppTab = .tuner
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         TabView(selection: $selectedTab) {
@@ -20,5 +21,10 @@ struct ContentView: View {
             }
         }
         .tint(Theme.accent)
+        // Keep the screen on while the app is in the foreground: you're
+        // holding a guitar, not the phone. iOS ignores this in the background.
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            UIApplication.shared.isIdleTimerDisabled = phase == .active
+        }
     }
 }

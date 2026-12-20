@@ -1,6 +1,5 @@
 import AVFAudio
 import Observation
-import UIKit
 
 @MainActor
 @Observable
@@ -55,7 +54,6 @@ final class TunerModel {
         stopEngine()
         status = .idle
         setInTune(inTuneState.update(cents: nil))
-        UIApplication.shared.isIdleTimerDisabled = false
     }
 
     private func restartIfNeeded() {
@@ -81,7 +79,6 @@ final class TunerModel {
         do {
             try engine.start()
             status = .listening
-            UIApplication.shared.isIdleTimerDisabled = true
         } catch {
             input.removeTap(onBus: 0)
             status = .noInput
