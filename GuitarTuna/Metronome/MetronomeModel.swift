@@ -4,7 +4,7 @@ import QuartzCore
 @MainActor
 @Observable
 final class MetronomeModel {
-    static let tempoRange = 30...250
+    nonisolated static let tempoRange = 30...500
 
     var bpm: Int {
         didSet {

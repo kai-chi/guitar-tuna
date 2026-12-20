@@ -12,7 +12,7 @@ struct TunerView: View {
 
             Spacer(minLength: 8).frame(maxHeight: 23)
 
-            GaugeView(cents: model.reading?.cents ?? 0)
+            GaugeView(cents: model.reading?.cents ?? 0, inTune: model.isInTune)
                 .frame(maxWidth: 430)
 
             Spacer(minLength: 16).frame(maxHeight: 44)

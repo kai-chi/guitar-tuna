@@ -14,10 +14,13 @@ final class TunerModel {
 
     /// Last detected note. Kept on screen after the string stops ringing.
     private(set) var reading: NoteReading?
+    /// True while the current note is within a few cents of the target.
+    private(set) var isInTune = false
     private(set) var status: Status = .idle
 
     @ObservationIgnored private let engine = AVAudioEngine()
     @ObservationIgnored private var wantsRunning = false
+    @ObservationIgnored private var inTuneState = InTuneState()
     @ObservationIgnored private var observers: [NSObjectProtocol] = []
 
     init() {
@@ -51,6 +54,7 @@ final class TunerModel {
         wantsRunning = false
         stopEngine()
         status = .idle
+        setInTune(inTuneState.update(cents: nil))
         UIApplication.shared.isIdleTimerDisabled = false
     }
 
@@ -90,8 +94,19 @@ final class TunerModel {
     }
 
     private func receive(_ frequency: Double?) {
-        guard wantsRunning, let frequency else { return }
-        reading = NoteReading(frequency: frequency)
+        guard wantsRunning else { return }
+        guard let frequency else {
+            // Keep the last note on screen, but it's no longer "in tune".
+            setInTune(inTuneState.update(cents: nil))
+            return
+        }
+        let newReading = NoteReading(frequency: frequency)
+        reading = newReading
+        setInTune(inTuneState.update(cents: newReading.cents))
+    }
+
+    private func setInTune(_ value: Bool) {
+        if value != isInTune { isInTune = value }
     }
 
     /// Built outside the main actor so the block is not tied to it:

@@ -3,7 +3,7 @@
 A minimal iPhone guitar tuner and metronome (SwiftUI, iOS 18+).
 
 - **Tuner**: needle gauge (±50 cents), note name with octave, and frequency. YIN pitch detection on the microphone.
-- **Metronome**: 30–250 BPM via slider, −/+ buttons, tap tempo, or keypad (tap the number). Time signatures 1/4–12/8, accents, subdivisions. Sample-accurate clicks that keep playing with the screen locked.
+- **Metronome**: 30–500 BPM via slider, −/+ buttons, tap tempo, or keypad (tap the number). Time signatures 1/4–12/8, accents, subdivisions. Sample-accurate clicks that keep playing with the screen locked.
 
 ## Setup
 

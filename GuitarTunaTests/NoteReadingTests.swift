@@ -34,3 +34,26 @@ struct NoteReadingTests {
         }
     }
 }
+
+struct InTuneStateTests {
+    @Test func entersWithinFiveCents() {
+        var state = InTuneState()
+        #expect(state.update(cents: -12) == false)
+        #expect(state.update(cents: 5.5) == false)
+        #expect(state.update(cents: -4.9) == true)
+    }
+
+    @Test func staysUntilBeyondSevenCents() {
+        var state = InTuneState()
+        _ = state.update(cents: 0)
+        #expect(state.update(cents: 6.5) == true)
+        #expect(state.update(cents: -7.2) == false)
+        #expect(state.update(cents: 6.5) == false)
+    }
+
+    @Test func silenceEndsInTune() {
+        var state = InTuneState()
+        _ = state.update(cents: 1)
+        #expect(state.update(cents: nil) == false)
+    }
+}

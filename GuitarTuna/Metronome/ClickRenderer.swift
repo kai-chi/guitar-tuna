@@ -42,7 +42,9 @@ final class ClickRenderer: @unchecked Sendable {
     func prepare(sampleRate: Double) {
         guard sampleRate != self.sampleRate else { return }
         self.sampleRate = sampleRate
-        clickLength = Int(sampleRate * 0.05)
+        // 28 ms: shorter than the gap between clicks even at 500 BPM with
+        // sixteenth subdivisions (30 ms), so clicks never cut each other off.
+        clickLength = Int(sampleRate * 0.028)
         waveforms.deallocate()
         waveforms = .allocate(capacity: clickLength * Kind.allCases.count)
         for kind in Kind.allCases {

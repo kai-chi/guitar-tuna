@@ -20,6 +20,7 @@ final class MetronomeFlowTests: XCTestCase {
         snapshot(app, "1-metronome")
 
         let tempo = app.buttons["Edit tempo"]
+        XCTAssertTrue(app.buttons["Faster"].waitForExistence(timeout: 10))
         app.buttons["Faster"].tap()
         XCTAssertEqual(tempo.value as? String, "121 BPM")
 

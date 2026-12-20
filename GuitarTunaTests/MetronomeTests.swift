@@ -108,6 +108,22 @@ struct ClickRendererTests {
         #expect(abs(found[1].frame - found[0].frame - 16_000) <= 1)
     }
 
+    @Test func fastestSettingKeepsEveryClickSeparate() {
+        let r = makeRenderer(bpm: 500, signature: .common, subdivision: 4)
+        let found = onsets(renderer: r, sampleRate: 48_000, seconds: 1)
+        let interval = 48_000.0 * 60 / 500 / 4 // 1440 frames = 30 ms
+        #expect(r.clickLength < Int(interval))
+        #expect(found.count == 34) // 500/60 beats × 4 in one second, rounded up
+        for (k, onset) in found.enumerated() {
+            let expected = found[0].frame + Int((Double(k) * interval).rounded(.up))
+            #expect(abs(onset.frame - expected) <= 1)
+        }
+    }
+
+    @Test func modelAcceptsUpTo500() {
+        #expect(MetronomeModel.tempoRange == 30...500)
+    }
+
     @Test func silentWhenStopped() {
         let r = makeRenderer(bpm: 120, signature: .common)
         r.isPlaying.store(false, ordering: .relaxed)
