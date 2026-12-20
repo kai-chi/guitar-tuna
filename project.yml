@@ -1,0 +1,63 @@
+name: GuitarTuna
+options:
+  bundleIdPrefix: com.kaichi
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+targets:
+  GuitarTuna:
+    type: application
+    platform: iOS
+    sources: [GuitarTuna]
+    info:
+      path: GuitarTuna/Info.plist
+      properties:
+        CFBundleDisplayName: Guitar Tuna
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSMicrophoneUsageDescription: The tuner listens to your instrument to detect its pitch.
+        UIBackgroundModes: [audio]
+        UILaunchScreen: {}
+        UIUserInterfaceStyle: Light
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kaichi.guitartuna
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+  GuitarTunaTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [GuitarTunaTests]
+    dependencies:
+      - target: GuitarTuna
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+  GuitarTunaUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [GuitarTunaUITests]
+    dependencies:
+      - target: GuitarTuna
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  GuitarTuna:
+    build:
+      targets:
+        GuitarTuna: all
+        GuitarTunaTests: [test]
+        GuitarTunaUITests: [test]
+    test:
+      targets: [GuitarTunaTests, GuitarTunaUITests]
