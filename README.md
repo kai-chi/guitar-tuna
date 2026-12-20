@@ -2,7 +2,13 @@
 
 A minimal iPhone guitar tuner and metronome (SwiftUI, iOS 18+).
 
-- **Tuner**: needle gauge (±50 cents), note name with octave, and frequency. YIN pitch detection on the microphone.
+<p align="center">
+  <img src="docs/screenshots/tuner.png" width="250" alt="Tuner showing F sharp 2 at 94 Hz, needle slightly sharp">
+  <img src="docs/screenshots/tuner-in-tune.png" width="250" alt="Tuner showing A2 in tune, with a tuna saying In tuna!">
+  <img src="docs/screenshots/metronome.png" width="250" alt="Metronome playing at 120 BPM in 4/4">
+</p>
+
+- **Tuner**: needle gauge (±50 cents), note name with octave, and frequency. YIN pitch detection on the microphone. When a string is in tune, a tuna pops up to tell you so.
 - **Metronome**: 30–500 BPM via slider, −/+ buttons, tap tempo, or keypad (tap the number). Time signatures 1/4–12/8, accents, subdivisions. Sample-accurate clicks that keep playing with the screen locked.
 
 ## Install with AltStore
